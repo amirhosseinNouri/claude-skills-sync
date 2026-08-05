@@ -1,23 +1,45 @@
 {
-  "name": "claude-skills-sync",
+  "name": "@amirhosseinnouri/claude-skills-sync",
   "version": "0.1.0",
   "description": "Sync skills installed in ~/.claude into your other Claude Code config directories.",
   "type": "module",
+  "license": "MIT",
+  "author": "Amirhossein Nouri <amir.h.nouri2000@gmail.com>",
+  "homepage": "https://github.com/amirhosseinNouri/claude-skills-sync#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amirhosseinNouri/claude-skills-sync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amirhosseinNouri/claude-skills-sync/issues"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "skills",
+    "cli",
+    "symlink",
+    "dotfiles"
+  ],
   "bin": {
     "claude-skills-sync": "./dist/index.js"
   },
   "files": ["dist"],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "rolldown -c && chmod +x dist/index.js",
     "dev": "bun run src/index.ts",
     "prepublishOnly": "bun run build"
   },
-  "dependencies": {
-    "@clack/prompts": "^0.11.0",
-    "picocolors": "^1.1.1"
-  },
   "devDependencies": {
+    "@clack/prompts": "^0.11.0",
     "@types/bun": "latest",
+    "picocolors": "^1.1.1",
     "rolldown": "^1.0.0-beta.29",
     "typescript": "^5.7.0"
   }

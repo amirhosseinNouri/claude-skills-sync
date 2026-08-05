@@ -20,19 +20,23 @@ that session only reads `~/.claude-personal/skills`.
 
 The fix is a symlink per config directory. This CLI does that for you.
 
-## Install
+## Use it
+
+No install needed — run it right after installing a skill:
 
 ```sh
-git clone https://github.com/amirhosseinNouri/claude-skills-sync.git
-cd claude-skills-sync
-bun install
-bun run build
-bun link          # puts `claude-skills-sync` on your PATH
+npx @amirhosseinnouri/claude-skills-sync
+bunx @amirhosseinnouri/claude-skills-sync
+pnpx @amirhosseinnouri/claude-skills-sync
 ```
 
-## Use
+Or install it once and call it as `claude-skills-sync`:
 
-Run it right after installing a skill:
+```sh
+npm install -g @amirhosseinnouri/claude-skills-sync
+bun install -g @amirhosseinnouri/claude-skills-sync
+pnpm add -g @amirhosseinnouri/claude-skills-sync
+```
 
 ```sh
 claude-skills-sync
@@ -79,6 +83,17 @@ claude-skills-sync copywriting pdf
   `~/.agents/skills/<name>` instead of chaining through `~/.claude`.
 - Nothing is copied and nothing in `~/.claude` is modified — updating a skill updates it everywhere.
 - Removing a synced skill is just `rm ~/.claude-<name>/skills/<skill>`.
+
+## Develop
+
+```sh
+git clone https://github.com/amirhosseinNouri/claude-skills-sync.git
+cd claude-skills-sync
+bun install
+bun run dev       # run from source
+bun run build     # bundle with rolldown into dist/
+bun link          # put your local build on PATH
+```
 
 ## License
 
